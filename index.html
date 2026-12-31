@@ -22,8 +22,6 @@
     --line: #262a32;
     --text: #e9ebef;
     --muted: #8d93a0;
-    --kiln: #e4e8e1;
-    --kiln-ink: #22261f;
     --tape: #f5c518;
     --ok: #5fd38d;
     --radius: 18px;
@@ -123,16 +121,17 @@
   /* Released game: light ceramic card, spans the row */
   .card.feature {
     grid-column: 1 / -1;
-    background: var(--kiln); color: var(--kiln-ink); border-color: transparent;
+    --fbg: #e4e8e1; --fink: #22261f;
+    background: var(--fbg); color: var(--fink); border-color: transparent;
     flex-direction: row; align-items: center; gap: 28px; padding: 28px;
   }
   .card.feature .icon { width: 112px; height: 112px; border-radius: 26px; }
   .card.feature .body { display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .card.feature h3 { font-size: 2rem; }
-  .card.feature .genre { color: #5b6157; }
-  .card.feature p { color: #3a3f37; max-width: 60ch; }
-  .card.feature .btn { background: var(--kiln-ink); color: var(--kiln); }
-  .card.feature .btn.ghost { background: transparent; color: #5b6157; border-color: #c3c9bf; }
+  .card.feature .genre { color: color-mix(in srgb, var(--fink) 70%, var(--fbg)); }
+  .card.feature p { color: color-mix(in srgb, var(--fink) 85%, var(--fbg)); max-width: 60ch; }
+  .card.feature .btn { background: var(--fink); color: var(--fbg); }
+  .card.feature .btn.ghost { background: transparent; color: color-mix(in srgb, var(--fink) 70%, var(--fbg)); border-color: color-mix(in srgb, var(--fink) 22%, var(--fbg)); }
   .card.feature .badge.released { background: #cfe9d6; color: #1f7a43; }
   @media (max-width: 600px) {
     .card.feature { flex-direction: column; align-items: flex-start; }
@@ -149,7 +148,7 @@
 <main>
   <header>
     <h1>Arcade Shelf <span>/ thomaslazar</span></h1>
-    <p>Everything I have deployed on GitHub Pages: games, plus a few tools for the RPG table. Kiln is released. Everything else is a prototype and may change or break.</p>
+    <p>Everything I have deployed on GitHub Pages: games, plus a few tools for the RPG table. Kiln and Plop are released. Everything else is a prototype and may change or break.</p>
   </header>
   <div id="sections"></div>
   <footer>Source on <a href="https://github.com/thomaslazar/games-overview">GitHub</a>.</footer>
@@ -162,9 +161,12 @@
   // Add new projects here. status: "released" or "wip".
   const SECTIONS = [
     { title: "Games", items: [
-      { name: "Kiln", genre: "Block puzzle", status: "released", accent: "#e4e8e1",
+      { name: "Kiln", genre: "Block puzzle", status: "released", accent: "#e4e8e1", ink: "#22261f",
         text: "A relaxed 8x8 block puzzle with endless levels. Every tray can be placed, so a loss is never bad luck. No ads, no accounts.",
         url: PAGES + "kiln/", repo: "kiln", icon: PAGES + "kiln/icons/icon-192.png" },
+      { name: "Plop", genre: "Slime drop-and-merge puzzle", status: "released", accent: "#fff1f5", ink: "#6b2142",
+        text: "Drop wobbly slimes into a jar. Two alike ooze into a bigger one, and the two biggest go plop. No ads, no accounts.",
+        url: PAGES + "plop/", repo: "plop", icon: PAGES + "plop/icons/icon-192.png" },
       { name: "Override", genre: "Cyberpunk match-3", status: "wip", accent: "#39ff88",
         text: "Jack in, line them up, crack the lock before the patrol comes back. Ad-free match-3 with endless levels. No ads, no accounts.",
         url: PAGES + "override/", repo: "override", icon: PAGES + "override/icons/icon-192.png" },
@@ -175,9 +177,6 @@
         text: "Run a secret underground site for anomalies: build it, staff it, run tests, survive breaches. English and German.",
         url: PAGES + "redact-testing/", repo: "redact", icon: PAGES + "redact-testing/icons/testing/icon-192.png",
         playLabel: "Play testing build" },
-      { name: "Plop", genre: "Slime drop-and-merge puzzle", status: "wip", accent: "#7ed957",
-        text: "Drop wobbly slimes into a jar. Two alike ooze into a bigger one, and the two biggest go plop. No ads, no accounts.",
-        url: PAGES + "plop/", repo: "plop", icon: PAGES + "plop/icons/icon-192.png" },
     ]},
     { title: "RPG tools", items: [
       { name: "SprawlForge", genre: "Cyberpunk TTRPG toolkit", status: "wip", accent: "#00d1ff",
@@ -203,7 +202,7 @@
       </div>`;
     const badge = `<span class="badge ${released ? "released" : ""}">${released ? "Released" : "Prototype · WIP"}</span>`;
     if (released) {
-      return `<article class="card feature">${badge}${icon}<div class="body">${head}<p>${esc(g.text)}</p>${actions}</div></article>`;
+      return `<article class="card feature" style="--fbg:${esc(g.accent)};--fink:${esc(g.ink)}">${badge}${icon}<div class="body">${head}<p>${esc(g.text)}</p>${actions}</div></article>`;
     }
     return `<article class="card wip" style="--accent:${esc(g.accent)}">${badge}<div class="top">${icon}${head}</div><p>${esc(g.text)}</p>${actions}</article>`;
   }
